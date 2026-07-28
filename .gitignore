@@ -1,0 +1,12 @@
+.env
+.claude/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+tmp/
+.DS_Store

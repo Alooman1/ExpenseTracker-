@@ -1,0 +1,51 @@
+name: expense_tracker_app
+description: "AI-powered expense tracker."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  fl_chart: ^1.0.0
+  flutter_svg: ^2.0.17
+  lucide_icons: ^0.257.0
+
+  # State management
+  provider: ^6.1.4
+
+  # Network
+  http: ^1.4.0
+
+  # Auth
+  google_sign_in: ^6.3.0
+
+  # Voice input: native recognition on mobile (speech_to_text); on web we record
+  # audio (record) and transcribe server-side via Whisper, since the browser
+  # Web Speech API only works in Chrome/Edge.
+  speech_to_text: ^7.0.0
+  record: ^7.1.0
+
+  # SMS reading for auto-expense sync (Android only)
+  another_telephony: ^0.4.0
+
+  # Storage
+  shared_preferences: ^2.5.0
+  flutter_secure_storage: ^9.2.4
+
+  # Utils
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

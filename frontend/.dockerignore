@@ -1,0 +1,15 @@
+# Keep the web build context small — only Dart/Flutter sources are needed.
+build/
+.dart_tool/
+.idea/
+.vscode/
+android/
+ios/
+linux/
+macos/
+windows/
+test/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata

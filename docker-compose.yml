@@ -1,0 +1,65 @@
+name: expense-tracker
+
+services:
+  api:
+    container_name: expense-api
+    image: ghcr.io/pratyush0325/expense-api:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - expense-net
+    restart: unless-stopped
+
+  web:
+    container_name: expense-web
+    image: ghcr.io/pratyush0325/expense-caddy:latest
+    ports:
+      - "127.0.0.1:8081:80"
+    networks:
+      - expense-net
+    restart: unless-stopped
+
+  postgres:
+    container_name: expense-postgres
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: expense_tracker
+    volumes:
+      - expense-pgdata:/var/lib/postgresql/data
+    networks:
+      - expense-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    container_name: expense-redis
+    image: docker.io/library/redis:7-alpine
+    volumes:
+      - expense-redisdata:/data
+    networks:
+      - expense-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+networks:
+  expense-net:
+    name: expense-net
+
+volumes:
+  expense-pgdata:
+  expense-redisdata:

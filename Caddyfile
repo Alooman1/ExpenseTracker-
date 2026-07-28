@@ -1,0 +1,22 @@
+# Public entrypoint with automatic HTTPS (Let's Encrypt).
+# Requires: DNS A record expense.pratyushgupta.dev -> VM public IP,
+# and ports 80 + 443 open in the EC2 security group.
+
+expense.pratyushgupta.dev {
+	encode gzip
+
+	# Backend API + health check -> Go api container, same origin (no mixed content).
+	@api path /api/* /health
+	handle @api {
+		reverse_proxy api:8080
+	}
+
+	# Flutter web SPA — Caddy serves static files directly from /srv.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server {
+			hide .git
+		}
+	}
+}

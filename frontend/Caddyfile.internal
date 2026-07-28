@@ -1,0 +1,22 @@
+:80 {
+    encode gzip
+
+    root * /srv
+
+    @assets path /assets/* /canvaskit/*
+    handle @assets {
+        header Cache-Control "public, max-age=604800"
+        file_server
+    }
+
+    @nocache path /flutter_service_worker.js /index.html
+    handle @nocache {
+        header Cache-Control "no-cache, no-store, must-revalidate"
+        file_server
+    }
+
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}
